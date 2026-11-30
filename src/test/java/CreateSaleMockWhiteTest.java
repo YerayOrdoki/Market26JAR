@@ -48,6 +48,7 @@ public class CreateSaleMockWhiteTest {
 	private  int status;
 	private  float price;
 	private  Date pubDate;
+	private String pass;
 
 	@Before
     public  void init() {
@@ -62,7 +63,8 @@ public class CreateSaleMockWhiteTest {
 	    
 	    sellerMail="sellerTest@ehu.eus";
 		sellerName="Seller Test";
-		seller=new Seller(sellerMail,sellerName);
+		pass="a";
+		seller=new Seller(sellerMail,sellerName,pass);
 		title="futbol baloia";
 		description="Used one hour";
 		status=0;
@@ -168,7 +170,8 @@ public class CreateSaleMockWhiteTest {
 
 	public void test4() {
 		sellerMail="sellerTest1@ehu.eus";
-		Seller s1=new Seller(sellerMail,"Seller Test 1");
+		pass="a";
+		Seller s1=new Seller(sellerMail,"Seller Test 1", pass);
 		s1.addSale(title, description, status, price, pubDate, null);
         Mockito.when(db.find(Seller.class, s1.getEmail())).thenReturn(s1);
 

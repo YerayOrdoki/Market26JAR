@@ -35,6 +35,7 @@ public class CreateSaleBDBlackTest {
 	private  int status;
 	private  float price;
 	private  Date pubDate;
+	private String pass;
 	
 	@Before
     public void defaultValues() {
@@ -42,6 +43,7 @@ public class CreateSaleBDBlackTest {
 		sellerName="Seller Test";
 		title="futbol baloia";
 		description="Used one hour";
+		pass="a";
 		status=0;
 		price=10;
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -63,7 +65,7 @@ public class CreateSaleBDBlackTest {
 		
 		
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		try {
 			//invoke System Under Test (sut)  
@@ -124,7 +126,7 @@ public class CreateSaleBDBlackTest {
 	public void test3() {
 		title= "";
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		try {
 			//invoke System Under Test (sut)  
@@ -159,7 +161,7 @@ public class CreateSaleBDBlackTest {
 	public void test4() {
 		title= "1234";
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		try {
 			//invoke System Under Test (sut)  
@@ -220,7 +222,7 @@ public class CreateSaleBDBlackTest {
 	public void test6() {
 		description= "";
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		
 		try {
@@ -256,7 +258,7 @@ public class CreateSaleBDBlackTest {
 	public void test7() {
 		status= 7;
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		try {
 			//invoke System Under Test (sut)  
@@ -291,7 +293,7 @@ public class CreateSaleBDBlackTest {
 	public void test8() {
 		price= -20;
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		
 		try {
@@ -413,7 +415,7 @@ public class CreateSaleBDBlackTest {
 		
 		
 		testDA.open();
-		testDA.addSellerWithSale( sellerMail, sellerName, title, description, status, price, pubDate, null);
+		testDA.addSellerWithSale( sellerMail, sellerName, title, description, status, price, pubDate, null,pass);
 		testDA.close();
 		try {	
 			//verify the results

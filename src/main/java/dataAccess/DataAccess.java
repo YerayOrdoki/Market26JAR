@@ -79,9 +79,9 @@ public class DataAccess  {
 		try { 
 	       
 		    //Create sellers 
-			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez");
-			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga");
-			Seller seller3=new Seller("seller3@gmail.com","Test Seller");
+			Seller seller1=new Seller("seller1@gmail.com","Aitor Fernandez","a");
+			Seller seller2=new Seller("seller22@gmail.com","Ane Gaztañaga","a");
+			Seller seller3=new Seller("seller3@gmail.com","Test Seller","a");
 
 			
 			//Create products

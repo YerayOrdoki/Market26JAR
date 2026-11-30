@@ -67,12 +67,12 @@ public class TestDataAccess {
 		} else 
 		return false;
     }
-	public Seller createSeller(String email, String name) {
+	public Seller createSeller(String email, String name, String pass) {
 		System.out.println(">> TestDataAccess: addSeller");
 		Seller seller=null;
 			db.getTransaction().begin();
 			try {
-			    seller=new Seller(email,name);
+			    seller=new Seller(email,name, pass);
 				db.persist(seller);
 				db.getTransaction().commit();
 			}
@@ -87,14 +87,14 @@ public class TestDataAccess {
 
 	}
 		
-		public Seller addSellerWithSale(String email, String sellerName, String title, String description, int status, float price,  Date pubDate, File file) {
+		public Seller addSellerWithSale(String email, String sellerName, String title, String description, int status, float price,  Date pubDate, File file, String pass) {
 			System.out.println(">> TestDataAccess: addSellerWithSale");
 				Seller seller=null;
 				db.getTransaction().begin();
 				try {
 					seller = db.find(Seller.class, email);
 					if (seller==null) {
-						seller=new Seller(email, sellerName);
+						seller=new Seller(email, sellerName, pass);
 				    	db.persist(seller);
 					}
 					seller.addSale(title, description, status, price, pubDate, file);

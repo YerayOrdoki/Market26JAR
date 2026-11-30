@@ -35,6 +35,7 @@ public class CreateSaleBDWhiteTest {
 	private  int status;
 	private  float price;
 	private  Date pubDate;
+	private String pass;
 	
 	@Before
     public  void defaultValues() {
@@ -42,6 +43,7 @@ public class CreateSaleBDWhiteTest {
 		sellerName="Seller Test";
 		title="futbol baloia";
 		description="Used one hour";
+		pass="a";
 		status=0;
 		price=10;
 		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
@@ -146,7 +148,7 @@ public class CreateSaleBDWhiteTest {
 		
 		
 		testDA.open();
-		testDA.addSellerWithSale( sellerMail, sellerName, title, description, status, price, pubDate, null);
+		testDA.addSellerWithSale( sellerMail, sellerName, title, description, status, price, pubDate, null,pass);
 		testDA.close();
 		try {	
 			//verify the results
@@ -185,7 +187,7 @@ public class CreateSaleBDWhiteTest {
 	public void test5() {		
 		
 		testDA.open();
-		testDA.createSeller(sellerMail,sellerName);
+		testDA.createSeller(sellerMail,sellerName,pass);
 		testDA.close();
 		try {
 			//invoke System Under Test (sut)  
