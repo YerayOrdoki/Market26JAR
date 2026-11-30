@@ -100,6 +100,22 @@ public class Seller implements Serializable {
 		return false;
 	}
 		
+	public String getPassword() {
+		return password;
+	}
+
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public List<Sale> getSales() {
+		return sales;
+	}
+
+	public void setSales(List<Sale> sales) {
+		this.sales = sales;
+	}
+
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)

@@ -249,4 +249,13 @@ public void open(){
 		System.out.println("DataAcess closed");
 	}
 	
+	
+
+	public Seller login(String email, String password) {
+		  if (email == null || password == null) return null;
+		    Seller seller = db.find(Seller.class, email);
+		    if (seller != null && password.equals(seller.getPassword())) return seller;
+		    return null;
+	}
+	
 }
