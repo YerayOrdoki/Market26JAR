@@ -10,6 +10,7 @@ import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SellerAlreadyExistException;
 
 import javax.jws.WebMethod;
 import javax.jws.WebService;
@@ -67,6 +68,9 @@ public interface BLFacade  {
 	@WebMethod public Image downloadImage(String imageName);
 	
 	@WebMethod public Seller login(String email, String password);
+	
+	
+	@WebMethod public Seller register(String email, String name, String password) throws SellerAlreadyExistException, ParamNullException;
 	
 
 	

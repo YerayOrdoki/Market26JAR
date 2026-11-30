@@ -13,6 +13,7 @@ import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
 import exceptions.SaleAlreadyExistException;
+import exceptions.SellerAlreadyExistException;
 
 import java.awt.image.BufferedImage;
 import java.awt.Image;
@@ -115,6 +116,16 @@ public class BLFacadeImplementation  implements BLFacade {
         Seller seller = dbManager.login(email, password);
         dbManager.close();
         return seller;
+    }
+    
+    @WebMethod
+    public Seller register(String email, String name, String password) throws SellerAlreadyExistException, ParamNullException {
+        dbManager.open();
+        try {
+            return dbManager.register(email, name, password);
+        } finally {
+            dbManager.close();
+        }
     }
     
 }
